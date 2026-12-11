@@ -2,6 +2,7 @@
 
 import sys
 sys.dont_write_bytecode = True
+import os
 
 import time
 import logging
@@ -25,8 +26,10 @@ from DDL import setup_database
 from DML import add_log, seed_giftcards, update_user_login, record_purchase, record_redeem
 from DQL import get_user_points, get_card_id, get_user_history
 
+os.makedirs('logs',exist_ok=True)
+
 logging.basicConfig(
-    filename=LOG_FILE,
+    filename=os.path.join('logs','filmate.log'),
     level=logging.INFO,
     format="%(asctime)s - %(levelname)s - %(message)s",
     encoding="utf-8",
